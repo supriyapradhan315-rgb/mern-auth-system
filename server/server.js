@@ -15,7 +15,14 @@ connectDB();
 
 
 // middleware
-app.use(cors());
+app.use(cors({
+  origin: [
+    "http://localhost:3000",
+   "https://mern-auth-system-1-c5ht.onrender.com",
+  ],
+  credentials: true,
+
+}));
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));

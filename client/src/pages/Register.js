@@ -1,24 +1,21 @@
-import { useState } from "react";
-
+import React, { useState } from "react";
 import axios from "axios";
-
-import { Link } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 
 function Register() {
 
+  const navigate = useNavigate();
+
   const [name, setName] = useState("");
-
   const [email, setEmail] = useState("");
-
   const [password, setPassword] = useState("");
 
-  const handleSubmit = async (e) => {
-
+  const handleRegister = async (e) => {
     e.preventDefault();
 
     try {
 
-      const res = await axios.post(
+      await axios.post(
         "http://localhost:5000/api/auth/register",
         {
           name,
@@ -27,70 +24,84 @@ function Register() {
         }
       );
 
-      alert(res.data.message);
+      alert("Register Successful");
 
-    } catch (error) {
+      navigate("/");
 
-      alert(
-        error.response?.data?.message
-      );
+    } catch (err) {
+
+      alert("Register Failed");
     }
   };
 
   return (
-    <div className="container">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-purple-900 to-pink-500">
 
       <form
-        className="form-box"
-        onSubmit={handleSubmit}
+        onSubmit={handleRegister}
+        className="w-[400px] bg-white/10 backdrop-blur-lg border border-white/20 rounded-3xl shadow-2xl p-8"
       >
 
-        <h1>Register</h1>
+        <div className="text-center mb-8">
 
-        <p>
-          Create a secure account
-        </p>
+          <h1 className="text-5xl font-bold text-white mb-2">
+            Create Account
+          </h1>
 
-        <input
-          type="text"
-          placeholder="Enter Name"
-          value={name}
-          onChange={(e) =>
-            setName(e.target.value)
-          }
-        />
+          <p className="text-gray-200">
+            Start your amazing journey
+          </p>
 
-        <input
-          type="email"
-          placeholder="Enter Email"
-          value={email}
-          onChange={(e) =>
-            setEmail(e.target.value)
-          }
-        />
-
-        <input
-          type="password"
-          placeholder="Enter Password"
-          value={password}
-          onChange={(e) =>
-            setPassword(e.target.value)
-          }
-        />
-
-        <button type="submit">
-          Register
-        </button>
-
-        <div className="link-text">
-          Already have an account?
-          <Link to="/">
-            Login
-          </Link>
         </div>
 
-      </form>
+        <div className="space-y-5">
 
+          <input
+            type="text"
+            placeholder="Full Name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            className="w-full px-4 py-3 rounded-xl bg-white/20 border border-white/30 text-white placeholder-gray-300 outline-none focus:ring-2 focus:ring-pink-300"
+          />
+
+          <input
+            type="email"
+            placeholder="Email Address"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="w-full px-4 py-3 rounded-xl bg-white/20 border border-white/30 text-white placeholder-gray-300 outline-none focus:ring-2 focus:ring-pink-300"
+          />
+
+          <input
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className="w-full px-4 py-3 rounded-xl bg-white/20 border border-white/30 text-white placeholder-gray-300 outline-none focus:ring-2 focus:ring-pink-300"
+          />
+
+          <button
+            type="submit"
+            className="w-full bg-white text-slate-900 py-3 rounded-xl font-bold hover:scale-[1.02] transition-all duration-300"
+          >
+            Register
+          </button>
+
+          <p className="text-center text-gray-200">
+
+            Already have an account?{" "}
+
+            <Link
+              to="/"
+              className="text-white font-bold hover:underline"
+            >
+              Login
+            </Link>
+
+          </p>
+
+        </div>
+      </form>
     </div>
   );
 }

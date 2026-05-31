@@ -46,11 +46,11 @@ function Login() {
         <div className="text-center mb-10">
 
           <h1 className="text-5xl font-black text-white mb-3">
-            Welcome Back
+            Secure Access
           </h1>
 
           <p className="text-slate-200 text-lg">
-            Login to continue your journey
+            Login to access your dashboard and manage your account
           </p>
 
         </div>
